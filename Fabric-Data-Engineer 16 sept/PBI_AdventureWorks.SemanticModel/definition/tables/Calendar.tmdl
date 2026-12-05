@@ -1,0 +1,20 @@
+table Calendar
+	lineageTag: d1b5133f-2d59-4f14-b722-352ccb434eaf
+	sourceLineageTag: [ADW].[Calendar]
+
+	column Date
+		dataType: string
+		lineageTag: 09b7261d-e66e-4b2c-8874-0add95bc5b19
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = entity
+		mode: directLake
+		source
+			entityName: Calendar
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+

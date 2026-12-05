@@ -1,0 +1,47 @@
+table AdventureWorks_Territories
+	lineageTag: 528aa67a-dc08-4f1c-aad7-186240d4024a
+	sourceLineageTag: [ADW].[AdventureWorks_Territories]
+
+	column SalesTerritoryKey
+		dataType: string
+		lineageTag: 720e5282-3b59-4210-b4a0-9023a6d33e66
+		sourceLineageTag: SalesTerritoryKey
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 9e316cf1-c06f-4538-96c8-9ae5517302ac
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 32125ed2-8780-4dbe-be85-4b584d23df56
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: d3c971d1-a28e-4642-aeba-b4bcb343aab5
+		sourceLineageTag: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AdventureWorks_Territories = entity
+		mode: directLake
+		source
+			entityName: AdventureWorks_Territories
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+

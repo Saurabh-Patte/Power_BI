@@ -1,0 +1,110 @@
+table Products
+	lineageTag: ca140571-85fa-4d97-a8b3-8f43ce0cfda2
+	sourceLineageTag: [ADW].[Products]
+
+	column ProductKey
+		dataType: string
+		lineageTag: a8d1cca6-fcc1-43df-90d6-86864ad3ab5b
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: string
+		lineageTag: 29ab33dd-38a8-49cd-955e-e6bafaae028c
+		sourceLineageTag: ProductSubcategoryKey
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSKU
+		dataType: string
+		lineageTag: 91f66783-93da-4902-b8c3-9baa1c7de7af
+		sourceLineageTag: ProductSKU
+		summarizeBy: none
+		sourceColumn: ProductSKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 5aac5ca3-3ad4-4202-a9ee-b9d98b2d22b2
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: 1161ee7c-e2c1-48d5-b7e3-b5966c974a1b
+		sourceLineageTag: ModelName
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		lineageTag: 33eb524e-c6d4-4ace-8728-0447343994a9
+		sourceLineageTag: ProductDescription
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductColor
+		dataType: string
+		lineageTag: 40e9885a-2450-43b6-9ca9-c5a11e950fc3
+		sourceLineageTag: ProductColor
+		summarizeBy: none
+		sourceColumn: ProductColor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSize
+		dataType: string
+		lineageTag: 711436b0-b937-4d41-b4b2-c7a70bb4b37e
+		sourceLineageTag: ProductSize
+		summarizeBy: none
+		sourceColumn: ProductSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductStyle
+		dataType: string
+		lineageTag: b0ffe457-e1fe-4004-932a-c6366036fc26
+		sourceLineageTag: ProductStyle
+		summarizeBy: none
+		sourceColumn: ProductStyle
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCost
+		dataType: string
+		lineageTag: ccb38576-f338-4f24-9dc9-e52ba2ade3c7
+		sourceLineageTag: ProductCost
+		summarizeBy: none
+		sourceColumn: ProductCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductPrice
+		dataType: string
+		lineageTag: dfea4b6e-5311-4ae7-9477-1464c47cb875
+		sourceLineageTag: ProductPrice
+		summarizeBy: none
+		sourceColumn: ProductPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = entity
+		mode: directLake
+		source
+			entityName: Products
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_AdventureWorks_Parameterized_CSV"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e49ff32-4f2b-99e5-4714-69c5eef00f2a"
+  }
+}

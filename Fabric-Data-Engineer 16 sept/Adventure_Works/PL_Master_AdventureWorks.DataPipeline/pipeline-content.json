@@ -1,0 +1,186 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "4e49ff32-4f2b-99e5-4714-69c5eef00f2a",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "a6b4e1af-06fb-43cf-bea0-a985e14b8050"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_AdventureWorks_Parameterized_CSV",
+        "dependsOn": [
+          {
+            "activity": "PL_AdventureWorks_Table",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "ed3d0fcc-d5a5-84f5-41a5-38990397acdc",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "a6b4e1af-06fb-43cf-bea0-a985e14b8050"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_AdventureWorks_Parquet",
+        "dependsOn": []
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "4d559c30-f2d4-8248-4957-7acbbaccc180",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "a6b4e1af-06fb-43cf-bea0-a985e14b8050"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_AdventureWorks_Table",
+        "dependsOn": [
+          {
+            "activity": "PL_AdventureWorks_Parquet",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "RefreshDataflow",
+        "typeProperties": {
+          "dataflowId": "cf370053-cb46-9739-4532-b14a2afe3e0d",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "notifyOption": "NoNotification",
+          "dataflowType": "DataflowFabric",
+          "executeMashupQueriesOnly": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DataFlow_AdventureWorks",
+        "description": "This dataflow reading data and doing minimal transformation on bronze data then writing it to Silver Lakehouse.",
+        "dependsOn": [
+          {
+            "activity": "Wait",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 5
+        },
+        "name": "Wait",
+        "dependsOn": [
+          {
+            "activity": "PL_AdventureWorks_Parameterized_CSV",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>@{pipeline().DataFactory}</p>\n<p>@{pipeline().Pipeline}</p>\n<p>@{pipeline()?.TriggerEvent?.Subject}</p>\n<p>@{pipeline()?.TriggerEvent?.Type}</p>",
+          "chatId": "19:133b7e9eefc44064b6656916241ad410@thread.v2",
+          "operationType": "SendMessageInGroupChat"
+        },
+        "externalReferences": {
+          "connection": "ae1def1e-bb52-4a6f-a94e-0d0f791c9844"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "MicrosoftTeams1",
+        "dependsOn": [
+          {
+            "activity": "Office365Email",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>&nbsp;</p>\n<p>@{pipeline().DataFactory}</p>\n<p>@{pipeline().Pipeline}</p>\n<p>@{pipeline().PipelineName}</p>\n<p>@{pipeline()?.TriggerEvent?.Subject}</p>",
+          "to": "Saurabh@patte18.onmicrosoft.com;Saurabhpatte@gmail.com;saurabhptt@gmail.com",
+          "subject": "PL_Master Failure",
+          "from": "Saurabh@patte18.onmicrosoft.com",
+          "cc": "saurabhpatte@outlook.com",
+          "importance": "High",
+          "replyTo": "saurabhpatte@gmail.com"
+        },
+        "externalReferences": {
+          "connection": "16149ff5-e7a3-4e34-a28f-8723743501dc"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email",
+        "dependsOn": [
+          {
+            "activity": "DataFlow_AdventureWorks",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

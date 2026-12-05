@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_AdventureWorks_Parquet"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed3d0fcc-d5a5-84f5-41a5-38990397acdc"
+  }
+}

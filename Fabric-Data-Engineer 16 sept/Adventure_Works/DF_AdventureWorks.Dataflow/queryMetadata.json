@@ -1,0 +1,73 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_AdventureWorks",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "Calendar": {
+      "queryId": "07993863-0d14-4ef5-9d70-f6a6c1df603e",
+      "queryName": "Calendar",
+      "loadEnabled": false
+    },
+    "Customers": {
+      "queryId": "19fc8f61-3eb2-419c-bdc8-bf122a24334d",
+      "queryName": "Customers",
+      "loadEnabled": false
+    },
+    "DefaultDestination": {
+      "queryId": "5e9ec100-78af-4f96-95f2-bd1ce31d31f9",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Merge": {
+      "queryId": "90fa324d-3b9e-4a5f-af27-df318a79ca33",
+      "queryName": "Merge",
+      "loadEnabled": false
+    },
+    "Product_Categories": {
+      "queryId": "f2638d2b-dc67-40e1-959b-211bb4a354dc",
+      "queryName": "Product_Categories",
+      "loadEnabled": false
+    },
+    "Product_Subcategories": {
+      "queryId": "371fc791-f8b4-47cc-8e4f-95cd90e87bcd",
+      "queryName": "Product_Subcategories",
+      "loadEnabled": false
+    },
+    "Products": {
+      "queryId": "4158afc5-3757-4f00-8258-494ac249c29d",
+      "queryName": "Products",
+      "loadEnabled": false
+    },
+    "Returns": {
+      "queryId": "f9dd81c5-40c5-46ca-8758-8edfa5f8c388",
+      "queryName": "Returns",
+      "loadEnabled": false
+    },
+    "Sales_2016": {
+      "queryId": "22d7e6ec-6095-4953-8e49-9cfda6b2244f",
+      "queryName": "Sales_2016",
+      "loadEnabled": false
+    },
+    "Sales_2017": {
+      "queryId": "4c743a0b-43d3-4590-9c10-af0930461ce6",
+      "queryName": "Sales_2017"
+    },
+    "Territories": {
+      "queryId": "84b9138e-e1aa-4068-b0b1-630da59534f7",
+      "queryName": "Territories",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"5576ab7e-ba9f-4081-80c9-a3a18e6bb05c\",\"DatasourceId\":\"c254b1d2-5b48-4682-b893-d845981f0ad9\"}"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+table Sales_2016
+	lineageTag: 95e6f805-604d-4fba-bfe1-02a5a0b57a7e
+	sourceLineageTag: [ADW].[Sales_2016]
+
+	column OrderDate
+		dataType: string
+		lineageTag: a5a9eec8-eeb6-41e3-a5a3-3eae5a9d0565
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockDate
+		dataType: string
+		lineageTag: d51d8767-85d3-4269-9623-90bdeea00714
+		sourceLineageTag: StockDate
+		summarizeBy: none
+		sourceColumn: StockDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		lineageTag: 6bd18731-f5c9-47d2-bc4d-a9cd127685f2
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: string
+		lineageTag: d62eb8ac-ef36-4866-99ee-7a6019f5588c
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: string
+		lineageTag: eecbe8b9-4993-4604-9623-f614ab8bdfd1
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: string
+		lineageTag: ef9ec5a5-90c3-4bc8-a446-e977fde5a431
+		sourceLineageTag: TerritoryKey
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineItem
+		dataType: string
+		lineageTag: 17fe298c-ea97-4d6b-be88-7b8a4376a994
+		sourceLineageTag: OrderLineItem
+		summarizeBy: none
+		sourceColumn: OrderLineItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: string
+		lineageTag: 4c8f93c2-eea9-4f2d-b32f-084a1bbf741e
+		sourceLineageTag: OrderQuantity
+		summarizeBy: none
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales_2016 = entity
+		mode: directLake
+		source
+			entityName: Sales_2016
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+

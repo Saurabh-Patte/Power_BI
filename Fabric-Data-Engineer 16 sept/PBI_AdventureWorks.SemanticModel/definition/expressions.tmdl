@@ -1,0 +1,9 @@
+expression 'DirectLake - LKHS_AdventureWorks' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/8982f8dc-796c-4e25-b92d-10667228352d/27c07f17-38ee-4e29-8620-cf723843d7b8", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: ecad403e-97bd-4de5-ae36-d89d43960e68
+
+	annotation PBI_IncludeFutureArtifacts = False
+

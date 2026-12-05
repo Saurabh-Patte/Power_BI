@@ -1,0 +1,29 @@
+table Product_Categories
+	lineageTag: 35d81d91-3e19-44a8-b372-a3c1b1a752d9
+	sourceLineageTag: [ADW].[Product_Categories]
+
+	column ProductCategoryKey
+		dataType: string
+		lineageTag: 4c2ff740-b2f0-4b6f-8d5f-677d4cfcdd33
+		sourceLineageTag: ProductCategoryKey
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: b62426e2-315f-419e-8b59-7d53f35e43a0
+		sourceLineageTag: CategoryName
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product_Categories = entity
+		mode: directLake
+		source
+			entityName: Product_Categories
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+

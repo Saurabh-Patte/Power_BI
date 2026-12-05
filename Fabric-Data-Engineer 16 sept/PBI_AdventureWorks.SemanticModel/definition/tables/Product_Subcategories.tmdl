@@ -1,0 +1,38 @@
+table Product_Subcategories
+	lineageTag: 77fb6984-846d-40e9-a248-c83da318d48d
+	sourceLineageTag: [ADW].[Product_Subcategories]
+
+	column ProductSubcategoryKey
+		dataType: string
+		lineageTag: a1fd7c47-271c-4116-bda4-7bd70bc1c8ae
+		sourceLineageTag: ProductSubcategoryKey
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryName
+		dataType: string
+		lineageTag: f03558e9-b0fa-45a8-b6ff-f4729f2ecad9
+		sourceLineageTag: SubcategoryName
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: string
+		lineageTag: 18df9267-2d95-4ffd-999c-d8220e168fe6
+		sourceLineageTag: ProductCategoryKey
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product_Subcategories = entity
+		mode: directLake
+		source
+			entityName: Product_Subcategories
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+

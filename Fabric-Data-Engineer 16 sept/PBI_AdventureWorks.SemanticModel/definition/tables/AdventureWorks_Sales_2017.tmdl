@@ -1,0 +1,83 @@
+table AdventureWorks_Sales_2017
+	lineageTag: b5330d95-c0db-40ca-a24a-a8a7afb73e4d
+	sourceLineageTag: [ADW].[AdventureWorks_Sales_2017]
+
+	column OrderDate
+		dataType: string
+		lineageTag: c8c6ccf6-ed6c-4dab-b649-6a79137d40e9
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockDate
+		dataType: string
+		lineageTag: faa501f2-543d-4345-872e-fa82fe20b2dd
+		sourceLineageTag: StockDate
+		summarizeBy: none
+		sourceColumn: StockDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		lineageTag: 2bec32fa-e868-4dcb-ab70-311678b95164
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: string
+		lineageTag: a74f0c85-e2b8-4d45-a7fa-2a766898bd06
+		sourceLineageTag: ProductKey
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: string
+		lineageTag: e283c5bd-917c-49da-be7b-ec56cc72f36d
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: string
+		lineageTag: 4ce438df-12cc-4de2-92e6-ad3b7ef46979
+		sourceLineageTag: TerritoryKey
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineItem
+		dataType: string
+		lineageTag: b04a66da-750d-4244-bf3b-2ac19afb5f82
+		sourceLineageTag: OrderLineItem
+		summarizeBy: none
+		sourceColumn: OrderLineItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: string
+		lineageTag: 6bd5917c-3187-4366-8ef5-089c623451fa
+		sourceLineageTag: OrderQuantity
+		summarizeBy: none
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AdventureWorks_Sales_2017 = entity
+		mode: directLake
+		source
+			entityName: AdventureWorks_Sales_2017
+			schemaName: ADW
+			expressionSource: 'DirectLake - LKHS_AdventureWorks'
+
