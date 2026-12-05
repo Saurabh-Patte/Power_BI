@@ -125,7 +125,7 @@ display(df)
 # CELL ********************
 
 df = spark.sql("SELECT * FROM LKHS_AdventureWorks_Silver.dbo.Products LIMIT 1000")
-display(df)
+display(df) --to display the dataframe
 
 # METADATA ********************
 
