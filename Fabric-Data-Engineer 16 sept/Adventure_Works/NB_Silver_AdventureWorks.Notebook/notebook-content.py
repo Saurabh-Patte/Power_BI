@@ -31,13 +31,14 @@
 # MARKDOWN ********************
 
 # <mark>**Read all Tables in one go:**</mark>
-# Use Dictionary to save all table's info. (Read all tables into a dictionary)
+# Use Dictionary to save all table's info. (Read all tables into a dictionary)--
 
 # CELL ********************
 
 tables = spark.sql("SHOW TABLES IN dbo")
 
 all_dfs = {}
+
 
 for row in tables.collect():
     table_name = row.tableName
@@ -93,6 +94,7 @@ Territories_df = spark.read.table("dbo.Territories")
 
 # CELL ********************
 
+#test the dataframes by showing the first 5 rows of each dataframe
 print(Calendar_df.show(5))
 print(Customers_df.show(5))
 print(Products_df.show(5))
